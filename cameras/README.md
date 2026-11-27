@@ -23,6 +23,13 @@ Les aperçus se rafraîchissent seulement avec le bouton ⟳.
 
 ## 2. Installation
 
+**Le plus simple : le script automatique.** Il pose les questions (UID, mot de passe…), crée la configuration et lance tout.
+
+- Mac / Linux / Raspberry Pi : `./installer.sh`
+- Windows (PowerShell) : clic droit sur `installer.ps1` → « Exécuter avec PowerShell »
+
+**Ou à la main :**
+
 ```bash
 git clone <ce dépôt> && cd <dépôt>/cameras
 cp neolink.example.toml neolink.toml
