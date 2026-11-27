@@ -1,0 +1,31 @@
+# Copier ce fichier en "neolink.toml" puis remplir vos caméras.
+# Neolink se connecte à chaque caméra 4G via son UID (réseau P2P Reolink).
+
+bind = "0.0.0.0"
+bind_port = 8554
+
+# ---- Caméra 1 ----------------------------------------------------------
+[[cameras]]
+name = "jardin"                 # nom court, sans espace ni accent
+username = "admin"
+password = "MOT_DE_PASSE_CAMERA"
+uid = "952700XXXXXXXXXX"        # UID : app Reolink > caméra > Paramètres > Infos
+discovery = "cellular"          # obligatoire pour les caméras 4G
+idle_disconnect = true          # se déconnecte quand personne ne regarde (batterie)
+
+  [cameras.pause]
+  on_client = true              # met le flux en pause sans spectateur
+  timeout = 2.1
+
+# ---- Caméra 2 (dupliquer le bloc pour chaque caméra) -------------------
+[[cameras]]
+name = "portail"
+username = "admin"
+password = "MOT_DE_PASSE_CAMERA"
+uid = "952700YYYYYYYYYY"
+discovery = "cellular"
+idle_disconnect = true
+
+  [cameras.pause]
+  on_client = true
+  timeout = 2.1

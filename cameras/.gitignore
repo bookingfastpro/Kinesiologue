@@ -1,0 +1,3 @@
+# Fichiers contenant vos mots de passe et UID : jamais dans git
+neolink.toml
+go2rtc.yaml

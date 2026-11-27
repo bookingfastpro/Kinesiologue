@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Mes Caméras</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Mes Caméras</h1>
+  <button id="refresh-all" class="ghost" title="Rafraîchir tous les aperçus">⟳ Aperçus</button>
+</header>
+
+<main id="grid" aria-live="polite">
+  <p class="empty">Chargement…</p>
+</main>
+
+<div id="viewer" hidden>
+  <div class="viewer-bar">
+    <button id="close" class="ghost" aria-label="Fermer">✕</button>
+    <span id="viewer-title"></span>
+    <div class="viewer-actions">
+      <button id="quality" class="ghost">SD</button>
+      <button id="snap" class="ghost" title="Capture">📷</button>
+      <button id="fs" class="ghost" title="Plein écran">⛶</button>
+    </div>
+  </div>
+  <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="status" class="status">Réveil de la caméra…</div>
+  </div>
+  <button id="sound" class="ghost sound">🔇 Son</button>
+</div>
+
+<template id="card-tpl">
+  <article class="card">
+    <button class="thumb">
+      <img alt="" loading="lazy">
+      <span class="play">▶</span>
+    </button>
+    <div class="meta">
+      <span class="name"></span>
+      <button class="ghost small snapbtn" title="Rafraîchir l'aperçu">⟳</button>
+    </div>
+  </article>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

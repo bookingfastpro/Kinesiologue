@@ -1,0 +1,26 @@
+# Copier ce fichier en "go2rtc.yaml".
+# Pour chaque caméra de neolink.toml, déclarer 2 flux :
+#   <nom>     = haute qualité (mainStream)
+#   <nom>_sd  = qualité réduite, plus rapide et moins de data 4G (subStream)
+
+api:
+  listen: ":1984"
+  static_dir: "/www"            # l'app web
+  username: "moi"               # identifiant de l'app  <-- À CHANGER
+  password: "CHANGEZ-MOI"       # mot de passe de l'app <-- À CHANGER
+
+rtsp:
+  listen: ""                    # pas besoin d'exposer le RTSP
+
+webrtc:
+  listen: ":8556"
+  candidates:
+    - stun:8556                 # détecte automatiquement l'IP publique
+  ice_servers:
+    - urls: [ "stun:stun.l.google.com:19302" ]
+
+streams:
+  jardin:    rtsp://neolink:8554/jardin/mainStream
+  jardin_sd: rtsp://neolink:8554/jardin/subStream
+  portail:    rtsp://neolink:8554/portail/mainStream
+  portail_sd: rtsp://neolink:8554/portail/subStream

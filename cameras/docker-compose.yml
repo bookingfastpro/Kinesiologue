@@ -1,0 +1,27 @@
+# Mes Caméras — Neolink (P2P Reolink) + go2rtc (WebRTC + app web)
+services:
+  neolink:
+    image: quantumentangledandy/neolink:latest
+    container_name: neolink
+    restart: unless-stopped
+    volumes:
+      - ./neolink.toml:/etc/neolink.toml:ro
+    environment:
+      - NEO_LINK_MODE=rtsp
+    # Port RTSP gardé interne (go2rtc y accède via le réseau Docker)
+    expose:
+      - "8554"
+
+  go2rtc:
+    image: alexxit/go2rtc:latest
+    container_name: go2rtc
+    restart: unless-stopped
+    depends_on:
+      - neolink
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml:ro
+      - ./web:/www:ro
+    ports:
+      - "8080:1984"        # App web + API
+      - "8556:8556/tcp"    # WebRTC
+      - "8556:8556/udp"    # WebRTC

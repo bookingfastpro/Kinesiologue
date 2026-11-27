@@ -1,0 +1,42 @@
+:root {
+  --bg: #0f1115; --panel: #181b22; --line: #262a33;
+  --text: #e8eaed; --muted: #8b919c; --accent: #3d8bfd; --err: #ff6b6b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+.ghost:active { background: var(--line); }
+.small { padding: 2px 8px; }
+
+header { display: flex; align-items: center; justify-content: space-between;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 18px; margin: 0; font-weight: 600; }
+
+main { display: grid; gap: 12px; padding: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.empty { color: var(--muted); grid-column: 1 / -1; text-align: center; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.thumb { position: relative; display: block; width: 100%; aspect-ratio: 16/9; padding: 0; border: 0;
+  background: #000 center/cover; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb img:not([src]) { visibility: hidden; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px;
+  color: #fff; text-shadow: 0 2px 8px #000a; }
+.meta { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; }
+.name { font-weight: 600; text-transform: capitalize; }
+
+#viewer { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; z-index: 10; }
+#viewer[hidden] { display: none; }
+.viewer-bar { display: flex; align-items: center; gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: #000c; }
+#viewer-title { flex: 1; font-weight: 600; text-transform: capitalize; }
+.viewer-actions { display: flex; gap: 6px; }
+.stage { position: relative; flex: 1; display: grid; place-items: center; min-height: 0; }
+video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.status { position: absolute; padding: 8px 14px; border-radius: 8px; background: #000b; color: var(--muted); }
+.status.err { color: var(--err); }
+.status[hidden] { display: none; }
+.sound { position: absolute; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); background: #000a; }
