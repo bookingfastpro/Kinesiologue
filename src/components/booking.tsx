@@ -8,11 +8,9 @@ export const useBooking = () => useContext(BookingContext);
 
 /**
  * Fenêtre de réservation, sans barre d'en-tête : le module occupe tout l'espace.
- *  - mobile : plein écran, bouton de fermeture flottant discret en haut à droite ;
- *  - tablette / ordinateur : panneau arrondi centré sur le site assombri, bouton de
- *    fermeture à l'extérieur du panneau (au-dessus sur tablette, à droite sur grand écran) :
- *    il ne masque jamais le module.
- * Fermeture aussi par Échap ou clic à côté du panneau.
+ *  - plein écran sur mobile, tablette et ordinateur ;
+ *  - bouton de fermeture flottant discret en haut à droite.
+ * Fermeture aussi par la touche Échap.
  *
  * Rapidité : le module est préchargé en arrière-plan (quand le navigateur est libre,
  * ou dès que l'on approche un bouton « Réserver ») puis gardé en mémoire : il ne se
@@ -32,20 +30,17 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
       tabIndex={-1}
       // inert : tant que la fenêtre est fermée, rien n'y est cliquable ni atteignable au clavier
       inert={!isOpen}
-      className={`fixed inset-0 z-[100] flex items-center justify-center md:px-6 md:pb-6 md:pt-20 xl:p-10 transition-[opacity,visibility] duration-300 ${
+      className={`fixed inset-0 z-[100] transition-[opacity,visibility] duration-300 ${
         isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
       }`}
     >
-      {/* Fond : le site reste visible, assombri (tablette / ordinateur) */}
-      <div aria-hidden="true" onClick={onClose} className="absolute inset-0 bg-deep-brown/60 backdrop-blur-sm" />
-
       <div
-        className={`relative w-full h-[100dvh] md:h-full md:max-w-5xl md:rounded-3xl bg-white md:shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        className={`relative w-full h-[100dvh] bg-white transition-transform duration-300 ease-out motion-reduce:transition-none ${
           isOpen ? "translate-y-0" : "translate-y-8"
         }`}
       >
         {/* Écran d'attente, visible tant que le module n'est pas chargé */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center md:rounded-3xl bg-nude-50">
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center bg-nude-50">
           <span
             aria-hidden="true"
             className="w-10 h-10 rounded-full border-2 border-sand border-t-deep-brown animate-spin motion-reduce:animate-none"
@@ -61,7 +56,7 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
           </a>
         </div>
 
-        <div className="absolute inset-0 overflow-hidden md:rounded-3xl">
+        <div className="absolute inset-0 overflow-hidden">
           <iframe
             src={SITE.bookingUrl}
             onLoad={() => setLoaded(true)}
@@ -78,8 +73,8 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
           data-autofocus
           aria-label="Fermer la réservation"
           className="absolute z-10 flex items-center justify-center rounded-full bg-deep-brown/85 text-nude-50 backdrop-blur-md shadow-lg ring-1 ring-white/20 transition-transform hover:scale-105 active:scale-95
-            w-10 h-10 top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))]
-            md:w-12 md:h-12 md:-top-16 md:right-0 xl:top-0 xl:-right-16 md:bg-nude-50 md:text-deep-brown md:ring-0"
+            w-10 h-10 md:w-11 md:h-11 top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))]
+            md:top-4 md:right-4"
         >
           <X size={20} aria-hidden="true" />
         </button>
