@@ -131,7 +131,7 @@ const Navbar = () => {
               </li>
             ))}
             <li>
-              <button type="button" onClick={openBooking} className="btn-luxury">
+              <button data-booking type="button" onClick={openBooking} className="btn-luxury">
                 Réserver
               </button>
             </li>
@@ -197,7 +197,7 @@ const Navbar = () => {
                 </motion.li>
               ))}
             </ul>
-            <button
+            <button data-booking
               type="button"
               onClick={() => {
                 setIsMobileMenuOpen(false);
@@ -256,7 +256,7 @@ const Hero = () => {
               kinésiologie.
             </p>
             <div className="flex flex-wrap gap-6 sm:gap-8 items-center">
-              <button type="button" onClick={openBooking} className="btn-luxury group flex items-center gap-4">
+              <button data-booking type="button" onClick={openBooking} className="btn-luxury group flex items-center gap-4">
                 Prendre rendez-vous
                 <ArrowRight className="group-hover:translate-x-2 transition-transform" size={18} aria-hidden="true" />
               </button>
@@ -482,7 +482,7 @@ const ServiceModal = ({ service, onClose }: { service: Service | null; onClose: 
                   <span className="text-3xl font-serif text-deep-brown">{service.price} €</span>
                   <span className="text-xs uppercase tracking-widest text-deep-brown/75 whitespace-nowrap">{service.duration}</span>
                 </p>
-                <button
+                <button data-booking
                   type="button"
                   onClick={() => {
                     onClose();
@@ -797,7 +797,7 @@ const Contact = () => {
               <p className="text-lg text-deep-brown/80 font-light max-w-md mx-auto">
                 Réservez votre créneau directement en ligne en quelques clics. Simple, rapide et disponible 24h/24.
               </p>
-              <button type="button" onClick={openBooking} className="btn-luxury flex items-center gap-3 group">
+              <button data-booking type="button" onClick={openBooking} className="btn-luxury flex items-center gap-3 group">
                 Réserver en ligne
                 <ArrowRight className="group-hover:translate-x-2 transition-transform" size={18} aria-hidden="true" />
               </button>
